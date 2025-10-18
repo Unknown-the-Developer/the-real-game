@@ -1,0 +1,69 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #1a1a1a;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  background: hotpink;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: deeppink;
+}
+
+.age-gate,
+.game-container {
+  max-width: 500px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+    font-size: 1rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  padding: 8px;
+  width: 80%;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.question-box,
+.dare-box {
+  margin: 20px 0;
+  padding: 20px;
+  background: #2e2e2e;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.spoints-display {
+  margin-top: 20px;
+  font-size: 1.1rem;
+}

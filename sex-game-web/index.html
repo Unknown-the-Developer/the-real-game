@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Real Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div v-if="!ageConfirmed" class="age-gate">
+      <h1>🔞 Age Verification</h1>
+      <p>This site contains adult content and is intended for users 18 years or older.</p>
+      <button @click="confirmAge">I am 18 or older</button>
+    </div>
+
+    <div v-else>
+      <!-- Welcome screen -->
+      <div v-if="!showNameForm" class="game-container">
+        <h1>Welcome to the surprise game</h1>
+        <p>Get ready to play. Dare if you two can complete this game. In the end of the game you will end up having intense pleasure. Don't start game to stop in between if you stop you will miss a lot of things. Can you complete till the end?</p>
+        <button @click="startGame">Start Game</button>
+      </div>
+
+      <!-- Name and number form -->
+      <div v-else-if="!gameStarted" class="game-container">
+        <h2>Enter Player Info</h2>
+
+        <div style="margin-bottom: 1rem;">
+          <label>Player 1 Name:</label><br />
+          <input type="text" v-model="player1.name" /><br /><br />
+          <label>Player 1 Favorite Number (1–100):</label><br />
+          <input type="number" v-model="player1.number" min="1" max="100" />
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label>Player 2 Name:</label><br />
+          <input type="text" v-model="player2.name" /><br /><br />
+          <label>Player 2 Favorite Number (1–100):</label><br />
+          <input type="number" v-model="player2.number" min="1" max="100" />
+        </div>
+
+        <button @click="continueToGame">Continue</button>
+      </div>
+
+      <!-- Round 1: Truth Questions -->
+      <div v-if="currentRound === 'truth1'" class="game-container">
+        <h2>Round 1: The truth is simple</h2>
+        <p>It's {{ currentPlayer === 'player1' ? player1.name : player2.name }}'s turn</p>
+        <div class="question-box">
+          <p><strong>Question:</strong></p>
+          <p>{{ questions[questionIndex] }}</p>
+        </div>
+        <button @click="nextQuestion">Next</button>
+      </div>
+
+      <!-- End of Round 1 -->
+      <div v-if="currentRound === 'endRound1'" class="game-container">
+        <h2>🔥 Round Complete</h2>
+        <p>You’ve both answered 5 questions each.</p>
+        <p>Ready to go ahead?</p>
+        <button @click="startDeepTruthRound">Continue for more quest</button>
+      </div>
+
+      <!-- Round 2: Deep Truths -->
+      <div v-if="currentRound === 'truth2'" class="game-container">
+        <h2>Round 2: The truth is deeper than you think: </h2>
+        <p>It's {{ currentPlayer === 'player1' ? player1.name : player2.name }}'s turn</p>
+        <div class="question-box">
+          <p><strong>Question:</strong></p>
+          <p>{{ questions[questionIndex] }}</p>
+        </div>
+        <button @click="nextQuestion">Next</button>
+      </div>
+
+      <!-- End of Round 2 -->
+      <div v-if="currentRound === 'endRound2'" class="game-container">
+        <h2>Congo! you made it till here....</h2>
+        <p>Now you know each other's secret let's keep it</p>
+        <p>Ready to go more intense secrets?</p>
+        <button @click="startDareRound">Continue to Dare Round</button>
+      </div>
+
+      <!-- Dare Round -->
+      <div v-if="currentRound === 'dare1'" class="game-container">
+        <h2>Play Rock Paper Scissors!</h2>
+        <p><em>The loser has to do the dare. Who ever scores the maximum S points will win the round and get some special reward. Move ahead only if you think you will abide the rules until the end of the game.</em></p>
+
+        <div class="dare-box">
+          <p><strong>Dare:</strong> {{ currentDare }}</p>
+        </div>
+
+        <label for="dareWinnerSelect">Who won the round?</label><br />
+        <select id="dareWinnerSelect" v-model="dareWinner">
+          <option value="" disabled>Select winner</option>
+          <option value="player1">{{ player1.name }}</option>
+          <option value="player2">{{ player2.name }}</option>
+        </select><br /><br />
+
+        <button @click="submitDareResult">Submit Result</button>
+
+        <div class="spoints-display">
+          <p><strong>S-Points:</strong></p>
+          <p>{{ player1.name }}: {{ player1.spoints }} | {{ player2.name }}: {{ player2.spoints }}</p>
+        </div>
+      </div>
+
+      <!-- Game Over and Winner Announcement -->
+      <div v-if="currentRound === 'gameOver'" class="game-container">
+        <h2>Round 3 over The real game starts now!</h2>
+        <p>Congratulations, <strong>{{ winnerName }}</strong> wins with {{ winnerPoints }} S-points! You get King Card</p>
+        <p>{{ loserName }}, better luck next time with {{ loserPoints }} points. You get Monarch Card.</p>
+
+        <h3>King & Monarch Card Rules</h3>
+        <p><strong>Monarch Card:</strong> You are the Monarch. You will get 30 minutes of power play. First blindfold the winner and then you can do anything to the oppenent except intimacy to extreme level.</p>
+        <p><strong>King Card: </strong> You are the ruler. You have conquered the Monarch. Now for 24 hours from now whatever you say. You can do anything with the monarch. Enjoy!</p>
+        <button @click="restartGame">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
